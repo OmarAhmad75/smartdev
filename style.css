@@ -1,0 +1,145 @@
+:root {
+    --terminal-bg: #000080;
+    --terminal-green: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    background: var(--terminal-bg);
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    direction: rtl;
+    text-align: right;
+    color: var(--terminal-green);
+}
+
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    background: var(--terminal-bg);
+    padding: 20px;
+    border: 2px solid var(--terminal-green);
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.prompt {
+    font-size: 1.8rem;
+    padding: 10px;
+}
+
+.prompt::before {
+    content: '> ';
+}
+
+.result-card {
+    border: 1px dashed var(--terminal-green);
+    width: 95%;
+    max-width: 1400px;
+    padding: 2vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    margin: 0 auto;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5vh 0;
+    flex-wrap: wrap; /* Wrap on very small screens */
+    gap: 10px;
+}
+
+.label {
+    font-size: clamp(1.2rem, 3vw, 2.5rem);
+    font-weight: bold;
+}
+
+.label::after {
+    content: ':';
+}
+
+.value {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+#product-price {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: bold;
+    background: var(--terminal-green);
+    color: var(--terminal-bg);
+    padding: 0 2vw;
+    margin-top: 10px;
+}
+
+.loader {
+    width: 80%;
+    max-width: 500px;
+    height: 3vh;
+    min-height: 20px;
+    border: 1px solid var(--terminal-green);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    margin-top: auto;
+}
+
+.loader::before {
+    content: 'LOADING: ';
+    font-size: 1.2rem;
+}
+
+.shimmer {
+    height: 15px;
+    width: 15px;
+    background: var(--terminal-green);
+    animation: dosLoading 2s infinite steps(20);
+}
+
+@keyframes dosLoading {
+    from { margin-right: 0; }
+    to { margin-right: 250px; }
+}
+
+.hidden {
+    visibility: hidden; /* Keep layout but hide content */
+}
+
+/* Draggable area for the frameless window */
+.app-container {
+    -webkit-app-region: drag;
+}
+
+.content {
+    -webkit-app-region: no-drag;
+}
